@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生日快乐制造机 🎂</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    font-family: "Microsoft YaHei", sans-serif;
+    background: #fff1f3;
+    color: #65384c;
+}
+
+header {
+    text-align: center;
+    padding: 30px 15px;
+    border-radius: 22px;
+    color: white;
+    background: linear-gradient(120deg, #ff6384, #ffad70);
+    margin-bottom: 25px;
+}
+
+header h1 {
+    margin: 0 0 12px;
+    font-size: 34px;
+}
+
+header p {
+    margin: 0;
+    line-height: 1.8;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.form-panel {
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 5px 20px #e6a9b522;
+}
+
+label {
+    display: block;
+    margin: 18px 0 8px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #f0cbd6;
+    border-radius: 10px;
+    font-size: 15px;
+    outline-color: #ff7796;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    border-radius: 10px;
+    padding: 13px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.generate {
+    width: 100%;
+    margin-top: 22px;
+    color: white;
+    background: linear-gradient(120deg, #ff6486, #ff9c75);
+}
+
+.generate:hover {
+    filter: brightness(1.05);
+}
+
+.right-panel h2 {
+    margin-top: 5px;
+}
+
+.cards {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* 贺卡内页 */
+.card {
+    position: relative;
+    overflow: hidden;
+    padding: 25px;
+    border-radius: 14px;
+    background: #fffdf5;
+    border: 1px solid #f2dfc5;
+    box-shadow: 0 5px 18px #a76a7020;
+    animation: appear 0.4s ease;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 7px;
+    background: linear-gradient(#ff718c, #ffc76f);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed #e9d3c4;
+    color: #b58d91;
+    font-size: 12px;
+}
+
+.card h3 {
+    font-size: 25px;
+    color: #e65e7d;
+    margin-bottom: 15px;
+}
+
+.card .cake {
+    font-size: 35px;
+    margin-top: 15px;
+}
+
+.message {
+    white-space: pre-line;
+    line-height: 2;
+    font-family: Georgia, "Microsoft YaHei", serif;
+    font-size: 15px;
+}
+
+.signature {
+    text-align: right;
+    color: #e27683;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.empty {
+    text-align: center;
+    padding: 45px 15px;
+    border: 2px dashed #edc5d1;
+    border-radius: 15px;
+    color: #b48c9a;
+    line-height: 2;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 15px;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎂 生日快乐制造机！🎈</h1>
+    <p>
+        把你的祝福交给我！<br>
+        输入名字、年龄和爱好，制作一份专属生日惊喜 💌
+    </p>
+</header>
+
+<div class="container">
+
+    <section class="form-panel">
+        <h2>🎁 定制生日祝福</h2>
+
+        <form id="birthdayForm">
+            <label for="name">寿星的名字</label>
+            <input id="name" placeholder="例如：小明" required>
+
+            <label for="age">寿星的年龄</label>
+            <input id="age" type="number"
+                   min="1" max="120"
+                   placeholder="例如：22" required>
+
+            <label for="hobby">寿星的爱好</label>
+            <input id="hobby"
+                   placeholder="例如：打游戏、吃火锅" required>
+
+            <button class="generate" type="submit">
+                🎉 生成生日贺卡
+            </button>
+        </form>
+
+        <p style="font-size:12px;color:#b48c9a;line-height:1.8">
+            💗 每次生成都会保留之前的贺卡！
+        </p>
+    </section>
+
+    <section class="right-panel">
+        <h2>💌 我的生日贺卡</h2>
+        <p id="counter">目前有 0 张贺卡</p>
+
+        <div class="cards" id="cards">
+            <div class="empty" id="empty">
+                <div style="font-size:45px">💌</div>
+                <strong>第一张贺卡正在等待诞生</strong>
+                <div>填写左边的信息，开启生日惊喜吧！</div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script>
+const form = document.getElementById("birthdayForm");
+const cards = document.getElementById("cards");
+const counter = document.getElementById("counter");
+
+let cardCount = 0;
+
+const messages = [
+    (name, age, hobby) =>
+`亲爱的 ${name}：
+
+生日快乐！🎉 恭喜你正式解锁 ${age} 岁新版本！
+
+愿你新的一岁，钱包越来越鼓，烦恼越来越少，
+好运像外卖一样准时送达！
+
+每天都能开心地${hobby}，
+不为小事烦恼，不为年龄焦虑。
+
+记住：年龄只是数字，快乐才是本事！
+今天蛋糕管够，热量全部放假！`,
+
+    (name, age, hobby) =>
+`尊敬的 ${name}：
+
+恭喜你成功升级到 ${age}.0 版本！🎂
+
+本次更新内容：
+✨ 快乐值提升 200%
+✨ 好运值持续增长
+✨ 烦恼自动清除
+✨ ${hobby}体验全面优化
+
+愿你新的一岁，想要的都得到，
+努力的都有回报，生活每天都有小惊喜！
+
+今天你最大，谁也不能跟你抢蛋糕！`,
+
+    (name, age, hobby) =>
+`嘿，${name}！🥳
+
+今天是你的专属节日！
+
+祝你 ${age} 岁之后：
+银行卡余额越来越长，
+快乐的日子越来越多，
+不开心的事情越来越少！
+
+愿你每天都能尽情${hobby}，
+吃得开心，睡得安心，
+遇见喜欢的人和喜欢的生活。
+
+生日快乐！请继续闪闪发光！`
+];
+
+const cakes = ["🎂", "🎁", "🎈", "🥳", "🍰", "🎉"];
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const age = Number(document.getElementById("age").value);
+    const hobby = document.getElementById("hobby").value.trim();
+
+    if (!name || !hobby || !Number.isInteger(age)
+        || age < 1 || age > 120) {
+        alert("请输入有效的名字、年龄和爱好！");
+        return;
+    }
+
+    cardCount++;
+
+    // 首次生成时移除空白提示
+    const empty = document.getElementById("empty");
+    if (empty) empty.remove();
+
+    // 创建一张全新的贺卡，不覆盖旧卡片
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const top = document.createElement("div");
+    top.className = "card-top";
+
+    const label = document.createElement("span");
+    label.textContent = "✦ A LITTLE BIRTHDAY MAGIC ✦";
+
+    const number = document.createElement("span");
+    number.textContent = "NO. " + cardCount;
+
+    top.append(label, number);
+
+    const cake = document.createElement("div");
+    cake.className = "cake";
+    cake.textContent = cakes[(cardCount - 1) % cakes.length];
+
+    const title = document.createElement("h3");
+    title.textContent = `亲爱的 ${name}，生日快乐！`;
+
+    const message = document.createElement("p");
+    message.className = "message";
+    message.textContent =
+        messages[(cardCount - 1) % messages.length](
+            name, age, hobby
+        );
+
+    const signature = document.createElement("div");
+    signature.className = "signature";
+    signature.textContent = "永远开心 · 永远闪耀 ♡";
+
+    // 组装卡片
+    card.append(top, cake, title, message, signature);
+
+    // appendChild 会将新卡片追加到末尾，保留旧卡片
+    cards.appendChild(card);
+
+    counter.textContent = `目前有 ${cardCount} 张贺卡`;
+});
+</script>
+
+</body>
+</html>

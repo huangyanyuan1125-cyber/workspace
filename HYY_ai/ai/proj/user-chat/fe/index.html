@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin:0;
+            padding: 0;
+            font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+            color: #333;
+            background: #fff;
+        }
+
+        header {
+            padding: 14px 24px;
+            font-size: 16px;
+        }
+
+        /* 布局: 333 | 表格 | 444 */
+        main.container {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 48px;
+            padding: 8px 24px 24px;
+        }
+
+        aside {
+            color: #555;
+        }
+
+        .table-wrap {
+            flex: 0 1 660px;
+            width: 100%;
+        }
+
+        /* 表格样式 */
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+
+        .table thead th {
+            background: #f3f3f7;
+            color: #333;
+            font-weight: 600;
+            text-align: left;
+            padding: 12px 16px;
+            border-bottom: 1px solid #e3e3e8;
+            white-space: nowrap;
+        }
+
+        .table tbody td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* 隔行变色 */
+        .table-striped tbody tr:nth-child(even) {
+            background: #fafafc;
+        }
+
+        footer {
+            padding: 14px 24px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+<header>
+    1111
+</header>
+<!-- 盒子模型 布局 大小 -->
+<main class="container">
+    <aside>333</aside>
+    <div class="table-wrap">
+        <!-- 旧的测试文字: 1111 1234567890 -->
+        <table class="table table-striped" id="user-table">
+            <thead>
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">姓名</th>
+                    <th scope="col">昵称</th>
+                    <th scope="col">家乡</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- 行由 common.js 动态渲染 -->
+            </tbody>
+        </table>
+    </div>
+    <aside>444</aside>
+</main>
+<footer>222</footer>
+<script src="./common.js"></script>
+</body>
+</html>

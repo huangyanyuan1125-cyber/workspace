@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini World Editor - 我的迷你世界</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Three.js r128 -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+    <script src="main.js" defer></script>
+</head>
+<body>
+
+<div id="app">
+
+    <!-- 3D 场景 -->
+    <div id="scene-container"></div>
+
+    <!-- 顶部面板 -->
+    <header class="topbar">
+
+        <div class="brand">
+            <div class="brand-icon">🌍</div>
+            <div>
+                <h1>Mini World</h1>
+                <p>Build Your Own Little World</p>
+            </div>
+        </div>
+
+        <div class="top-controls">
+
+            <div class="world-selector">
+                <span>🌱</span>
+                <select id="worldSelect">
+                    <option value="1">世界 01 · 初始村庄</option>
+                    <option value="2">世界 02 · 森林世界</option>
+                    <option value="3">世界 03 · 湖畔世界</option>
+                </select>
+            </div>
+
+            <button class="action-btn reset-btn" id="resetBtn">
+                🎲 随机村庄
+            </button>
+
+            <button class="action-btn clear-btn" id="clearBtn">
+                🧹 清空
+            </button>
+
+        </div>
+    </header>
+
+    <!-- 首次操作提示 -->
+    <div class="welcome-hint" id="welcomeHint">
+        <strong>✨ 欢迎来到你的迷你世界！</strong>
+        <p>🖱️ 拖拽旋转视角　滚轮缩放　点击格子放置物体</p>
+    </div>
+
+    <!-- 底部工具栏 -->
+    <div class="toolbar">
+
+        <div class="toolbar-title">BUILD YOUR WORLD</div>
+
+        <div class="tool-list">
+
+            <button class="tool-btn active" data-tool="grass">
+                <span class="tool-icon">🌱</span>
+                <span>草地</span>
+            </button>
+
+            <button class="tool-btn" data-tool="path">
+                <span class="tool-icon">🟤</span>
+                <span>土路</span>
+            </button>
+
+            <button class="tool-btn" data-tool="water">
+                <span class="tool-icon">💧</span>
+                <span>水域</span>
+            </button>
+
+            <button class="tool-btn" data-tool="stone">
+                <span class="tool-icon">🪨</span>
+                <span>石地</span>
+            </button>
+
+            <button class="tool-btn" data-tool="tree">
+                <span class="tool-icon">🌳</span>
+                <span>树木</span>
+            </button>
+
+            <button class="tool-btn" data-tool="house">
+                <span class="tool-icon">🏠</span>
+                <span>房屋</span>
+            </button>
+
+            <button class="tool-btn erase-tool" data-tool="erase">
+                <span class="tool-icon">🧹</span>
+                <span>擦除</span>
+            </button>
+
+        </div>
+    </div>
+
+    <!-- 右下角小地图 -->
+    <div class="minimap-panel">
+
+        <div class="minimap-header">
+            <span>🗺️ 世界地图</span>
+            <span class="live-dot">● LIVE</span>
+        </div>
+
+        <canvas id="minimap" width="160" height="160"></canvas>
+
+        <div class="minimap-footer">
+            <span id="currentWorld">世界 01</span>
+            <span>8 × 8</span>
+        </div>
+
+    </div>
+
+    <!-- 操作反馈 -->
+    <div id="toast" class="toast"></div>
+
+</div>
+
+</body>
+</html>

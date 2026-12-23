@@ -1,0 +1,416 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    font-family: "Microsoft YaHei", sans-serif;
+    background: #f5f0e6;
+    color: #45483b;
+}
+
+#app {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+#scene-container {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+#scene-container canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+
+/* 顶部面板 */
+
+.topbar {
+    position: absolute;
+    z-index: 10;
+    top: 20px;
+    left: 24px;
+    right: 24px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 14px 20px;
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.9);
+
+    box-shadow: 0 8px 30px rgba(90,75,45,0.08);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 15px;
+    background: #e4efd9;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+}
+
+.brand h1 {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.brand p {
+    margin-top: 3px;
+    font-size: 11px;
+    color: #92947f;
+}
+
+.top-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.world-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    background: #f5f4ec;
+    border-radius: 12px;
+    padding: 10px 12px;
+}
+
+.world-selector select {
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #535b43;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.action-btn {
+    border: none;
+    border-radius: 12px;
+    padding: 11px 15px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(0.97);
+}
+
+.reset-btn {
+    background: #e4edda;
+    color: #547346;
+}
+
+.clear-btn {
+    background: #f8e8df;
+    color: #b46d4d;
+}
+
+/* 首次提示 */
+
+.welcome-hint {
+    position: absolute;
+    z-index: 8;
+    top: 112px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(12px);
+
+    padding: 13px 24px;
+    border-radius: 15px;
+
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+
+    transition: opacity 0.8s, transform 0.8s;
+}
+
+.welcome-hint strong {
+    font-size: 14px;
+}
+
+.welcome-hint p {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #858875;
+}
+
+.welcome-hint.fade-out {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+    pointer-events: none;
+}
+
+/* 底部工具栏 */
+
+.toolbar {
+    position: absolute;
+    z-index: 10;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(20px);
+
+    padding: 13px 17px 15px;
+    border-radius: 22px;
+
+    border: 1px solid rgba(255,255,255,0.9);
+    box-shadow: 0 10px 35px rgba(70,65,45,0.12);
+}
+
+.toolbar-title {
+    text-align: center;
+    color: #a2a58f;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.tool-list {
+    display: flex;
+    gap: 9px;
+}
+
+.tool-btn {
+    width: 69px;
+    height: 72px;
+
+    border: 2px solid transparent;
+    border-radius: 14px;
+
+    background: #f6f6ef;
+    color: #686d59;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: 0.2s;
+}
+
+.tool-btn:hover {
+    background: #eaf1e3;
+    transform: translateY(-4px);
+}
+
+.tool-btn.active {
+    background: #e1efd7;
+    border-color: #82ad68;
+    color: #476b39;
+    box-shadow: 0 4px 12px rgba(100,150,70,0.12);
+}
+
+.tool-icon {
+    font-size: 24px;
+}
+
+.erase-tool.active {
+    background: #f9e8df;
+    border-color: #d99776;
+    color: #a55e43;
+}
+
+/* 小地图 */
+
+.minimap-panel {
+    position: absolute;
+    z-index: 10;
+    right: 24px;
+    bottom: 26px;
+
+    width: 190px;
+
+    padding: 12px;
+    border-radius: 18px;
+
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255,255,255,0.9);
+    box-shadow: 0 8px 30px rgba(70,65,45,0.1);
+}
+
+.minimap-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.live-dot {
+    color: #70aa5d;
+    font-size: 9px;
+}
+
+#minimap {
+    display: block;
+    width: 160px;
+    height: 160px;
+    border-radius: 9px;
+    background: #e7efd9;
+}
+
+.minimap-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+
+    font-size: 10px;
+    color: #92947f;
+}
+
+/* Toast */
+
+.toast {
+    position: absolute;
+    z-index: 20;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+
+    padding: 11px 20px;
+    border-radius: 12px;
+
+    background: rgba(58,65,48,0.9);
+    color: white;
+    font-size: 13px;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.25s;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* 小屏幕适配 */
+
+@media(max-width: 900px) {
+    .minimap-panel {
+        right: 12px;
+        bottom: 120px;
+        transform: scale(0.82);
+        transform-origin: bottom right;
+    }
+
+    .toolbar {
+        bottom: 15px;
+        padding: 10px;
+    }
+
+    .tool-list {
+        gap: 4px;
+    }
+
+    .tool-btn {
+        width: 52px;
+        height: 63px;
+        font-size: 10px;
+    }
+
+    .tool-icon {
+        font-size: 21px;
+    }
+
+    .topbar {
+        left: 10px;
+        right: 10px;
+        top: 10px;
+        padding: 10px;
+    }
+
+    .brand p {
+        display: none;
+    }
+
+    .brand h1 {
+        font-size: 15px;
+    }
+
+    .top-controls {
+        gap: 5px;
+    }
+
+    .action-btn {
+        padding: 9px;
+        font-size: 11px;
+    }
+
+    .world-selector {
+        padding: 8px;
+    }
+
+    .world-selector select {
+        max-width: 100px;
+        font-size: 11px;
+    }
+}
+
+@media(max-width: 520px) {
+    .minimap-panel {
+        display: none;
+    }
+
+    .tool-btn {
+        width: 43px;
+    }
+
+    .tool-list {
+        gap: 2px;
+    }
+
+    .toolbar {
+        width: calc(100% - 16px);
+    }
+
+    .tool-btn {
+        flex: 1;
+    }
+}

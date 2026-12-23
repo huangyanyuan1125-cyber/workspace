@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JS Drum Kit</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="https://fav.farm/✅" />
+</head>
+<body>
+
+
+  <div class="keys">
+    <div data-key="65" class="key">
+      <kbd>A</kbd>
+      <span class="sound">clap</span>
+    </div>
+    <div data-key="83" class="key">
+      <kbd>S</kbd>
+      <span class="sound">hihat</span>
+    </div>
+    <div data-key="68" class="key">
+      <kbd>D</kbd>
+      <span class="sound">kick</span>
+    </div>
+    <div data-key="70" class="key">
+      <kbd>F</kbd>
+      <span class="sound">openhat</span>
+    </div>
+    <div data-key="71" class="key">
+      <kbd>G</kbd>
+      <span class="sound">boom</span>
+    </div>
+    <div data-key="72" class="key">
+      <kbd>H</kbd>
+      <span class="sound">ride</span>
+    </div>
+    <div data-key="74" class="key">
+      <kbd>J</kbd>
+      <span class="sound">snare</span>
+    </div>
+    <div data-key="75" class="key">
+      <kbd>K</kbd>
+      <span class="sound">tom</span>
+    </div>
+    <div data-key="76" class="key">
+      <kbd>L</kbd>
+      <span class="sound">tink</span>
+    </div>
+  </div>
+
+  <audio data-key="65" src="sounds/clap.wav"></audio>
+  <audio data-key="83" src="sounds/hihat.wav"></audio>
+  <audio data-key="68" src="sounds/kick.wav"></audio>
+  <audio data-key="70" src="sounds/openhat.wav"></audio>
+  <audio data-key="71" src="sounds/boom.wav"></audio>
+  <audio data-key="72" src="sounds/ride.wav"></audio>
+  <audio data-key="74" src="sounds/snare.wav"></audio>
+  <audio data-key="75" src="sounds/tom.wav"></audio>
+  <audio data-key="76" src="sounds/tink.wav"></audio>
+
+<script>
+  // 每次敲击至少亮这么久(读取 style.css 中 .key 的过渡时长,额外留 20ms 余量)
+  const PULSE_MS = parseFloat(
+    getComputedStyle(document.querySelector('.key')).transitionDuration
+  ) * 1000 + 20;
+
+  // 按下:记录是哪个输入源按住了它,并点亮
+  function press(code, source) {
+    const audio = document.querySelector(`audio[data-key="${code}"]`);
+    const key = document.querySelector(`div[data-key="${code}"]`);
+    if (!audio) return;
+
+    if (!key.sources) key.sources = new Set();
+    key.sources.add(source);              // 同一个键可能同时被鼠标和键盘按住
+
+    key.classList.add('playing');
+    key.classList.toggle('pointer', key.sources.has('pointer'));
+    key.hideAt = performance.now() + PULSE_MS;
+
+    clearTimeout(key.hideTimer);          // 按住期间不自动熄灭
+    audio.currentTime = 0;
+    audio.play();
+  }
+
+  // 松开:所有输入源都松开后,保证亮满最短时长再熄灭
+  function release(key, source) {
+    if (!key.sources) return;
+    key.sources.delete(source);
+
+    if (key.sources.size > 0) {           // 还有别的输入源按着,继续保持高亮
+      key.classList.toggle('pointer', key.sources.has('pointer'));
+      return;
+    }
+
+    const remain = Math.max(0, key.hideAt - performance.now());
+    clearTimeout(key.hideTimer);
+    key.hideTimer = setTimeout(() => {
+      if (key.sources.size === 0) key.classList.remove('playing', 'pointer');
+    }, remain);
+  }
+
+  const keys = Array.from(document.querySelectorAll('.key'));
+  const keyByCode = new Map(keys.map(key => [key.dataset.key, key]));
+
+  // 鼠标 / 触屏:按下亮,松开灭
+  keys.forEach(key => key.addEventListener('pointerdown', () => press(key.dataset.key, 'pointer')));
+  window.addEventListener('pointerup', () => keys.forEach(key => release(key, 'pointer')));
+  window.addEventListener('pointercancel', () => keys.forEach(key => release(key, 'pointer')));
+
+  // 键盘:keydown 亮(系统重复时连续发声),keyup 灭
+  window.addEventListener('keydown', e => press(e.keyCode, 'keyboard'));
+  window.addEventListener('keyup', e => {
+    const key = keyByCode.get(String(e.keyCode));
+    if (key) release(key, 'keyboard');
+  });
+
+  // 切走窗口时可能收不到 keyup/pointerup,兜底清空,避免高亮卡住
+  window.addEventListener('blur', () => {
+    keys.forEach(key => {
+      if (key.sources) key.sources.clear();
+      key.classList.remove('playing', 'pointer');
+    });
+  });
+</script>
+
+
+</body>
+</html>
